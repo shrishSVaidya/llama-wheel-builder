@@ -1,0 +1,36 @@
+name: build-cpu-wheel-hf
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: 'abetlen/llama-cpp-python'
+          ref: 'v0.3.16'
+          submodules: recursive
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - run: |
+          python -m pip install -U pip
+          python -m pip install -U cibuildwheel
+
+      - name: Build wheel (CPU only)
+        env:
+          CIBW_BUILD: "cp310-manylinux_x86_64"
+          CIBW_SKIP: "*-musllinux_*"
+          CIBW_REPAIR_WHEEL_COMMAND_LINUX: "" 
+          CIBW_ENVIRONMENT_LINUX: 'CMAKE_ARGS="-DGGML_BLAS=OFF -DGGML_NATIVE=OFF"'
+        run: |
+          python -m cibuildwheel --output-dir wheelhouse
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheelhouse
+          path: wheelhouse/*.whl
