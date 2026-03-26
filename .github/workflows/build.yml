@@ -26,7 +26,7 @@ jobs:
           CIBW_BUILD: "cp310-manylinux_x86_64"
           CIBW_SKIP: "*-musllinux_*"
           CIBW_REPAIR_WHEEL_COMMAND_LINUX: "" 
-          CIBW_ENVIRONMENT_LINUX: 'CMAKE_ARGS="-DGGML_BLAS=OFF -DGGML_NATIVE=OFF"'
+          CIBW_ENVIRONMENT_LINUX: 'CMAKE_ARGS="-DGGML_BLAS=ON -DGGML_BLAS_VENDOR=OpenBLAS -DGGML_NATIVE=OFF"'
         run: |
           python -m cibuildwheel --output-dir wheelhouse
 
